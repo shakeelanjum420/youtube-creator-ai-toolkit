@@ -4,158 +4,687 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
 <title>YouTube Creator AI Toolkit</title>
+
 <style>
 *{box-sizing:border-box}
 body{
-  font-family:Arial,sans-serif;
-  background:#f4f5f9;
-  margin:0;
-  padding:20px;
-  color:#222;
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f4f6;
+ color:#20232c;
 }
-.container{
-  max-width:650px;
-  margin:30px auto;
-  background:white;
-  padding:25px;
-  border-radius:15px;
-  box-shadow:0 4px 20px #0001;
+header{
+ background:#111827;
+ color:white;
+ padding:25px 18px;
+ text-align:center;
 }
-h1{text-align:center;color:#e62117}
-.subtitle{text-align:center;color:#666}
-label{display:block;font-weight:bold;margin-top:20px}
+header h1{margin:0;font-size:27px}
+header p{color:#cbd5e1;margin-bottom:0}
+.container{max-width:850px;margin:25px auto;padding:0 14px}
+.nav{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin-bottom:18px;
+}
+.nav button{
+ margin:0;
+ padding:12px 5px;
+ background:#e5e7eb;
+ color:#333;
+ font-size:13px;
+}
+.nav button.active{background:#e62117;color:white}
+.card{
+ background:white;
+ border-radius:14px;
+ padding:22px;
+ margin-bottom:18px;
+ box-shadow:0 3px 15px #0000000d;
+}
+h2{margin-top:0;font-size:22px}
+h3{font-size:17px}
+label{
+ display:block;
+ font-weight:bold;
+ margin:17px 0 7px;
+}
 input,select,textarea{
-  width:100%;
-  padding:13px;
-  margin-top:8px;
-  border:1px solid #ccc;
-  border-radius:8px;
-  font-size:16px;
+ width:100%;
+ padding:13px;
+ border:1px solid #d1d5db;
+ border-radius:8px;
+ font-size:15px;
+ background:white;
 }
+textarea{min-height:90px;resize:vertical}
 button{
-  background:#e62117;
-  color:white;
-  border:0;
-  padding:14px;
-  border-radius:8px;
-  width:100%;
-  margin-top:20px;
-  font-size:16px;
-  font-weight:bold;
-  cursor:pointer;
+ border:0;
+ border-radius:8px;
+ padding:14px;
+ background:#e62117;
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:18px;
+ width:100%;
 }
-button:hover{background:#bd1b13}
+button.secondary{background:#374151}
+button.copy{background:#374151;margin-top:10px}
+button:active{opacity:.8}
+.tool{display:none}
+.tool.active{display:block}
 .output{
-  margin-top:25px;
-  padding:15px;
-  background:#f5f5f5;
-  border-radius:10px;
-  display:none;
+ display:none;
+ background:#f9fafb;
+ border:1px solid #e5e7eb;
+ border-radius:10px;
+ padding:15px;
+ margin-top:20px;
 }
-.result{line-height:1.6;white-space:pre-wrap}
-.copy{
-  background:#333;
-  margin-top:10px;
+.result{
+ white-space:pre-wrap;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+ font-size:14px;
 }
-footer{text-align:center;color:#888;font-size:13px;margin-top:25px}
+.small{color:#6b7280;font-size:13px;line-height:1.5}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#6b7280;
+ font-size:13px;
+}
 </style>
 </head>
+
 <body>
 
-<div class="container">
+<header>
 <h1>🎬 YouTube Creator Toolkit</h1>
-<p class="subtitle">Free tools for YouTube creators</p>
+<p>Free tools for smarter content creation</p>
+</header>
 
-<h2>Title & Description Generator</h2>
+<div class="container">
+
+<div class="nav">
+<button class="active" onclick="showTool('titles',this)">🏷️ Titles & SEO</button>
+<button onclick="showTool('scripts',this)">📝 Scripts</button>
+<button onclick="showTool('shorts',this)">📱 Shorts Ideas</button>
+<button onclick="showTool('flow',this)">🎥 Flow Prompts</button>
+<button onclick="showTool('keywords',this)">🔎 SEO Assistant</button>
+</div>
+
+<!-- TITLES -->
+<section class="tool active" id="titles">
+<div class="card">
+<h2>🏷️ Title & Description Generator</h2>
+<p class="small">Create title suggestions and video descriptions from your topic.</p>
 
 <label>Video Topic</label>
-<input id="topic" placeholder="Example: Funny car crash simulator">
+<input id="titleTopic" placeholder="Example: Crazy car crash simulator">
 
-<label>Video Type</label>
-<select id="type">
+<label>Video Category</label>
+<select id="titleType">
 <option>Entertainment</option>
 <option>Gaming</option>
-<option>Educational</option>
+<option>Education</option>
 <option>Motivation</option>
 <option>Technology</option>
-<option>Shorts</option>
+<option>Comedy</option>
 </select>
 
-<label>Target Audience</label>
-<select id="audience">
+<label>Audience</label>
+<select id="titleAudience">
 <option>Worldwide English Audience</option>
 <option>United States</option>
 <option>United Kingdom</option>
 <option>Pakistan</option>
-<option>Global Gaming Audience</option>
 </select>
 
-<button onclick="generate()">Generate Titles & Description</button>
+<button onclick="makeTitles()">Generate Titles & Description</button>
 
-<div class="output" id="output">
+<div class="output" id="titleOutput">
 <h3>Suggested Titles</h3>
-<div class="result" id="titles"></div>
-<button class="copy" onclick="copyText('titles')">Copy Titles</button>
+<div class="result" id="titleResult"></div>
+<button class="copy" onclick="copy('titleResult')">Copy Titles</button>
+<h3>Description</h3>
+<div class="result" id="descriptionResult"></div>
+<button class="copy" onclick="copy('descriptionResult')">Copy Description</button>
+</div>
+</div>
+</section>
 
-<h3>Video Description</h3>
-<div class="result" id="description"></div>
-<button class="copy" onclick="copyText('description')">Copy Description</button>
+<!-- SCRIPTS -->
+<section class="tool" id="scripts">
+<div class="card">
+<h2>📝 Video Script Generator</h2>
+<p class="small">Create a structured script for your next YouTube video.</p>
+
+<label>Video Topic</label>
+<input id="scriptTopic" placeholder="Enter your video topic">
+
+<label>Video Format</label>
+<select id="scriptFormat">
+<option>Long-form YouTube Video</option>
+<option>YouTube Shorts</option>
+<option>Educational Video</option>
+<option>Storytelling Video</option>
+<option>Product Review</option>
+</select>
+
+<label>Video Duration</label>
+<select id="scriptDuration">
+<option>30–60 Seconds</option>
+<option>3–5 Minutes</option>
+<option>5–8 Minutes</option>
+<option>8–10 Minutes</option>
+<option>10–15 Minutes</option>
+</select>
+
+<label>Style</label>
+<select id="scriptStyle">
+<option>Engaging and conversational</option>
+<option>Funny and entertaining</option>
+<option>Professional and informative</option>
+<option>Dramatic storytelling</option>
+<option>Motivational</option>
+</select>
+
+<button onclick="makeScript()">Generate Script</button>
+
+<div class="output" id="scriptOutput">
+<h3>Your Video Script</h3>
+<div class="result" id="scriptResult"></div>
+<button class="copy" onclick="copy('scriptResult')">Copy Script</button>
+</div>
+</div>
+</section>
+
+<!-- SHORTS -->
+<section class="tool" id="shorts">
+<div class="card">
+<h2>📱 YouTube Shorts Idea Generator</h2>
+<p class="small">Discover video concepts for your Shorts channel.</p>
+
+<label>Your Niche</label>
+<select id="shortNiche">
+<option>Comedy and Memes</option>
+<option>Gaming</option>
+<option>Motivation</option>
+<option>Technology</option>
+<option>Facts and Knowledge</option>
+<option>Entertainment</option>
+<option>Kids Learning</option>
+</select>
+
+<label>Number of Ideas</label>
+<select id="shortCount">
+<option value="5">5 Ideas</option>
+<option value="10">10 Ideas</option>
+<option value="15">15 Ideas</option>
+</select>
+
+<button onclick="makeShorts()">Generate Shorts Ideas</button>
+
+<div class="output" id="shortOutput">
+<h3>Your Shorts Ideas</h3>
+<div class="result" id="shortResult"></div>
+<button class="copy" onclick="copy('shortResult')">Copy Ideas</button>
+</div>
+</div>
+</section>
+
+<!-- FLOW PROMPTS -->
+<section class="tool" id="flow">
+<div class="card">
+<h2>🎥 Google Flow Prompt Generator</h2>
+<p class="small">Create detailed text prompts for AI video generation.</p>
+
+<label>Video Subject</label>
+<input id="flowSubject" placeholder="Example: A sports car">
+
+<label>Action</label>
+<input id="flowAction" placeholder="Example: Drifting around a corner">
+
+<label>Environment</label>
+<input id="flowEnvironment" placeholder="Example: Mountain road">
+
+<label>Camera Style</label>
+<select id="flowCamera">
+<option>Cinematic tracking shot</option>
+<option>Extreme close-up</option>
+<option>Wide establishing shot</option>
+<option>First-person POV</option>
+<option>Drone aerial shot</option>
+<option>Static tripod shot</option>
+</select>
+
+<label>Visual Style</label>
+<select id="flowStyle">
+<option>Photorealistic cinematic</option>
+<option>Soft pastel 3D animation</option>
+<option>Realistic documentary</option>
+<option>Stylized 3D animation</option>
+<option>Macro photography</option>
+</select>
+
+<label>Lighting</label>
+<select id="flowLight">
+<option>Natural daylight</option>
+<option>Golden hour</option>
+<option>Dramatic cinematic lighting</option>
+<option>Soft studio lighting</option>
+<option>Nighttime neon lighting</option>
+</select>
+
+<button onclick="makeFlow()">Generate Flow Prompt</button>
+
+<div class="output" id="flowOutput">
+<h3>Your Video Prompt</h3>
+<div class="result" id="flowResult"></div>
+<button class="copy" onclick="copy('flowResult')">Copy Prompt</button>
+</div>
+</div>
+</section>
+
+<!-- SEO -->
+<section class="tool" id="keywords">
+<div class="card">
+<h2>🔎 YouTube SEO Assistant</h2>
+<p class="small">Create keyword ideas, hashtags and metadata suggestions.</p>
+
+<label>Video Topic</label>
+<input id="seoTopic" placeholder="Enter your video topic">
+
+<label>Content Category</label>
+<select id="seoCategory">
+<option>Gaming</option>
+<option>Entertainment</option>
+<option>Education</option>
+<option>Technology</option>
+<option>Motivation</option>
+<option>Comedy</option>
+</select>
+
+<button onclick="makeSEO()">Generate SEO Suggestions</button>
+
+<div class="output" id="seoOutput">
+<h3>Suggested Keywords</h3>
+<div class="result" id="seoKeywords"></div>
+<button class="copy" onclick="copy('seoKeywords')">Copy Keywords</button>
+
+<h3>Suggested Hashtags</h3>
+<div class="result" id="seoHashtags"></div>
+<button class="copy" onclick="copy('seoHashtags')">Copy Hashtags</button>
+
+<h3>SEO Description</h3>
+<div class="result" id="seoDescription"></div>
+<button class="copy" onclick="copy('seoDescription')">Copy Description</button>
+</div>
+</div>
+</section>
+
 </div>
 
 <footer>
-Open-source project | MIT License<br>
-Made for YouTube creators
+YouTube Creator AI Toolkit<br>
+Free and open-source project | MIT License<br>
+Created by Shakeel Anjum
 </footer>
-</div>
 
 <script>
-function generate(){
- const topic=document.getElementById("topic").value.trim();
- const type=document.getElementById("type").value;
- const audience=document.getElementById("audience").value;
+function showTool(id,btn){
+ document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ btn.classList.add('active');
+}
 
- if(!topic){
-  alert("Please enter your video topic!");
+function copy(id){
+ const value=document.getElementById(id).textContent;
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(value)
+  .then(()=>alert('Copied successfully!'))
+  .catch(()=>fallbackCopy(value));
+ }else{
+  fallbackCopy(value);
+ }
+}
+
+function fallbackCopy(value){
+ const area=document.createElement('textarea');
+ area.value=value;
+ document.body.appendChild(area);
+ area.select();
+ try{
+  document.execCommand('copy');
+  alert('Copied successfully!');
+ }catch(e){
+  alert('Please select and copy the text manually.');
+ }
+ area.remove();
+}
+
+function get(id){
+ return document.getElementById(id).value.trim();
+}
+
+function show(id){
+ document.getElementById(id).style.display='block';
+}
+
+function makeTitles(){
+ const topic=get('titleTopic');
+ if(!topic){alert('Enter a video topic first.');return;}
+
+ const type=get('titleType');
+ const audience=get('titleAudience');
+
+ const titles=[
+ `The Ultimate ${topic} Experience`,
+ `${topic} - What Happens Next?`,
+ `You Won't Believe This ${topic}!`,
+ `Everything You Need to Know About ${topic}`,
+ `This ${topic} Changed Everything!`,
+ `The Truth About ${topic}`,
+ `${topic} | A Must-Watch ${type} Video`
+ ];
+
+ document.getElementById('titleResult').textContent=
+ titles.map((x,i)=>(i+1)+'. '+x).join('\n\n');
+
+ document.getElementById('descriptionResult').textContent=
+ `Welcome back!
+
+In this ${type.toLowerCase()} video, we're exploring ${topic}.
+
+Watch until the end and let us know your thoughts in the comments!
+
+Subscribe for more exciting content.
+
+Target audience: ${audience}.
+
+#YouTube #${type.replace(/\s/g,'')} #${topic.split(' ')[0]}`;
+
+ show('titleOutput');
+}
+
+function makeScript(){
+ const topic=get('scriptTopic');
+ if(!topic){alert('Enter a video topic first.');return;}
+
+ const format=get('scriptFormat');
+ const duration=get('scriptDuration');
+ const style=get('scriptStyle');
+
+ const script=
+ `VIDEO SCRIPT
+Topic: ${topic}
+Format: ${format}
+Duration: ${duration}
+Style: ${style}
+
+1. HOOK (First few seconds)
+"Have you ever wondered about ${topic}? Today, we're going to explore something you won't want to miss!"
+
+2. INTRODUCTION
+"Welcome back to the channel! In today's video, we're diving into ${topic}. Let's get started!"
+
+3. MAIN CONTENT
+Section 1: Introduce the topic and explain why it matters.
+
+Section 2: Present the main information, examples, and interesting details about ${topic}.
+
+Section 3: Add an unexpected fact, twist, demonstration, or memorable moment.
+
+4. CONCLUSION
+"Now you know more about ${topic}. What was your favourite part? Let us know in the comments!"
+
+5. CALL TO ACTION
+"If you enjoyed this video, like, subscribe, and turn on notifications for more content!"
+
+PRODUCTION NOTE:
+Adapt the sections to your chosen duration. Add relevant visuals, voiceover, and transitions.
+
+Note: This is a starter script framework. Customize it with verified information and original details.`;
+
+ document.getElementById('scriptResult').textContent=script;
+ show('scriptOutput');
+}
+
+function makeShorts(){
+ const niche=get('shortNiche');
+ const count=Number(get('shortCount'));
+
+ const ideas={
+ 'Comedy and Memes':[
+ 'POV: Your friend says he is five minutes away.',
+ 'When your salary arrives and bills are waiting.',
+ 'The friend who always cancels plans.',
+ 'Expectation vs reality: Weekend plans.',
+ 'When you try to act normal but fail.',
+ 'The most awkward moment in a group chat.',
+ 'When someone says: We need to talk.',
+ 'Every friend group has this one person.',
+ 'The struggle of waking up early.',
+ 'When you accidentally send a message to the wrong person.',
+ 'That one friend who never pays.',
+ 'When your parents call you by your full name.',
+ 'A tiny problem becomes a huge drama.',
+ 'The unexpected plot twist at the end.',
+ 'Things everyone secretly does.'
+ ],
+ 'Gaming':[
+ 'The most unexpected gaming fail.',
+ 'Can I complete this challenge without crashing?',
+ 'The funniest physics moment.',
+ 'A perfect run ruined at the last second.',
+ 'Three mistakes every beginner makes.',
+ 'Testing an unusual vehicle.',
+ 'What happens if I try this impossible stunt?',
+ 'The most satisfying victory.',
+ 'A surprising hidden game detail.',
+ 'Can I survive this extreme challenge?',
+ 'My luckiest gaming moment.',
+ 'The ultimate no-damage challenge.',
+ 'A hilarious NPC moment.',
+ 'Beginner vs expert gameplay.',
+ 'The weirdest game glitch.'
+ ],
+ 'Motivation':[
+ 'One small habit that can change your day.',
+ 'Stop waiting for the perfect moment.',
+ 'Your future depends on today's decisions.',
+ 'A reminder for anyone feeling behind.',
+ 'Consistency beats motivation.',
+ 'Five minutes of discipline every day.',
+ 'Why failure is not the end.',
+ 'The power of starting small.',
+ 'Protect your time and energy.',
+ 'One promise you should make to yourself.',
+ 'Your competition is yesterday you.',
+ 'Learn to say no to distractions.',
+ 'The value of patience.',
+ 'Progress is not always visible.',
+ 'Keep going when nobody is watching.'
+ ],
+ 'Technology':[
+ 'A useful phone feature you may have missed.',
+ 'Three smartphone tricks worth knowing.',
+ 'A hidden Android setting.',
+ 'How AI is changing everyday life.',
+ 'A common tech mistake to avoid.',
+ 'One app that saves time.',
+ 'Old technology vs new technology.',
+ 'A surprising smartphone fact.',
+ 'How to protect your online privacy.',
+ 'Three useful browser tricks.',
+ 'A simple digital productivity hack.',
+ 'What happens when you change this setting?',
+ 'A useful free AI tool.',
+ 'Tech myths you should stop believing.',
+ 'The future of everyday technology.'
+ ],
+ 'Facts and Knowledge':[
+ 'A surprising fact about everyday life.',
+ 'Three facts that sound impossible.',
+ 'Why does this happen?',
+ 'A mystery explained in 30 seconds.',
+ 'One thing school never taught you.',
+ 'A strange fact about the human world.',
+ 'The science behind an everyday object.',
+ 'An invention that changed history.',
+ 'A common myth explained.',
+ 'A question with a surprising answer.',
+ 'The story behind a familiar invention.',
+ 'Three things you might not know.',
+ 'A surprising animal fact.',
+ 'Why do we use this symbol?',
+ 'A fascinating historical discovery.'
+ ],
+ 'Entertainment':[
+ 'A moment nobody expected.',
+ 'The biggest plot twist in a short story.',
+ 'A surprising transformation.',
+ 'A before-and-after reveal.',
+ 'Can you guess what happens next?',
+ 'An unexpected ending.',
+ 'The funniest reaction.',
+ 'A satisfying visual moment.',
+ 'A mystery in 30 seconds.',
+ 'A challenge with a twist.',
+ 'Three unbelievable moments.',
+ 'A surprising comparison.',
+ 'A story with an unusual ending.',
+ 'The moment everything changed.',
+ 'A scene that deserves a replay.'
+ ],
+ 'Kids Learning':[
+ 'Learn five animals and their sounds.',
+ 'ABC learning with colourful characters.',
+ 'Count from 1 to 10 with friends.',
+ 'Learn colours through a fun adventure.',
+ 'Five fruits every child should know.',
+ 'Sing the days of the week.',
+ 'Learn shapes with cute characters.',
+ 'Opposites: Big and Small.',
+ 'A fun counting adventure.',
+ 'Learn simple English greetings.',
+ 'Discover farm animals.',
+ 'Learn the alphabet with objects.',
+ 'Sing a clean-up song.',
+ 'Explore the weather.',
+ 'Learn about transport vehicles.'
+ ]
+ };
+
+ const list=ideas[niche];
+ const selected=list.slice(0,count);
+
+ const result=selected.map((idea,i)=>
+ `${i+1}. ${idea}\nHook: Start with an interesting question or visual.\nEnding: Finish with a reveal, punchline, or question.\nCTA: Invite viewers to comment or subscribe.`
+ ).join('\n\n');
+
+ document.getElementById('shortResult').textContent=
+ `SHORTS IDEAS: ${niche}\n\n${result}`;
+
+ show('shortOutput');
+}
+
+function makeFlow(){
+ const subject=get('flowSubject');
+ const action=get('flowAction');
+ const environment=get('flowEnvironment');
+
+ if(!subject || !action || !environment){
+  alert('Please fill in the subject, action and environment.');
   return;
  }
 
- const titles=[
-  `${topic} - You Won't Believe What Happens!`,
-  `The Ultimate ${topic} Experience`,
-  `This ${topic} Is Absolutely Crazy!`,
-  `Everything You Need to Know About ${topic}`,
-  `${topic} | Must Watch!`
- ];
+ const prompt=
+ `Create a high-quality video featuring ${subject}.
 
- const description=
- `Welcome to our channel!
+ACTION:
+${action}.
 
-In today's ${type.toLowerCase()} video, we explore ${topic}.
+ENVIRONMENT:
+${environment}.
 
-If you enjoy this content, don't forget to LIKE, COMMENT and SUBSCRIBE!
+CAMERA:
+${get('flowCamera')}. Use smooth, intentional camera movement and clear subject framing.
 
-Our target audience: ${audience}.
+VISUAL STYLE:
+${get('flowStyle')}.
 
-Thanks for watching!
+LIGHTING:
+${get('flowLight')}.
 
-#YouTube #${type.replace(/\s/g,"")} #${topic.replace(/[^a-zA-Z0-9]/g,"").slice(0,30)}`;
+QUALITY:
+Detailed textures, consistent subject appearance, realistic proportions, coherent motion, polished composition, and professional visual quality.
 
- document.getElementById("titles").textContent=
- titles.map((t,i)=>(i+1)+". "+t).join("\n\n");
+CONTINUITY:
+Keep the main subject visually consistent throughout the video. Avoid sudden changes in appearance, shape, or environment.
 
- document.getElementById("description").textContent=description;
+AVOID:
+Unwanted text, watermarks, distorted objects, flickering, unnatural motion, and inconsistent details.
 
- document.getElementById("output").style.display="block";
+Create a visually engaging sequence suitable for online video content.`;
+
+ document.getElementById('flowResult').textContent=prompt;
+ show('flowOutput');
 }
 
-function copyText(id){
- const text=document.getElementById(id).textContent;
- navigator.clipboard.writeText(text).then(()=>{
-  alert("Copied successfully!");
- }).catch(()=>{
-  alert("Please select and copy the text manually.");
- });
+function makeSEO(){
+ const topic=get('seoTopic');
+ if(!topic){alert('Enter a video topic first.');return;}
+
+ const category=get('seoCategory');
+ const clean=topic.toLowerCase().replace(/[^a-z0-9 ]/g,' ').trim();
+ const words=clean.split(/\s+/).filter(Boolean);
+ const first=words.slice(0,3).join(' ');
+
+ const keywords=[
+ topic,
+ `${topic} video`,
+ `${topic} shorts`,
+ `best ${topic}`,
+ `${topic} tutorial`,
+ `${category.toLowerCase()} videos`,
+ `how to ${topic}`,
+ `${topic} explained`,
+ `latest ${topic}`
+ ];
+
+ const hashtags=[
+ '#YouTube',
+ '#YouTubeShorts',
+ '#'+category.replace(/\s/g,''),
+ ...words.slice(0,3).map(w=>'#'+w)
+ ];
+
+ document.getElementById('seoKeywords').textContent=
+ [...new Set(keywords)].join(', ');
+
+ document.getElementById('seoHashtags').textContent=
+ [...new Set(hashtags)].join(' ');
+
+ document.getElementById('seoDescription').textContent=
+ `Discover ${topic} in this ${category.toLowerCase()} video!
+
+Watch, enjoy, and share your thoughts in the comments.
+
+Subscribe for more videos about ${topic} and related content.
+
+Suggested topic phrase: ${first}
+
+#${category.replace(/\s/g,'')} #YouTube #YouTubeShorts`;
+
+ show('seoOutput');
 }
 </script>
 
