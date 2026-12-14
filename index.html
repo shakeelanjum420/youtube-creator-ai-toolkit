@@ -9,602 +9,547 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f4f6;color:#20232c}
-header{background:#111827;color:white;text-align:center;padding:28px 15px}
-header h1{font-size:27px;margin:0}
-header p{color:#cbd5e1;margin:10px 0 0}
-.container{max-width:850px;margin:25px auto;padding:0 14px}
-.nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
-button{border:0;border-radius:8px;padding:13px 8px;background:#e62117;color:white;font-size:14px;font-weight:bold;cursor:pointer}
-.nav button{background:#e5e7eb;color:#333;margin:0}
-.nav button.active{background:#e62117;color:white}
-.card{background:white;border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 3px 15px #0000000d}
-h2{font-size:22px;margin-top:0}
-h3{font-size:17px}
-label{display:block;font-weight:bold;margin:17px 0 7px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;background:white;color:#222}
-textarea{min-height:90px;resize:vertical}
-.generate{width:100%;margin-top:20px;background:#e62117}
-.copy{width:100%;margin-top:10px;background:#374151}
-.small{color:#6b7280;font-size:13px;line-height:1.5}
-.tool{display:none}
-.tool.active{display:block}
-.output{display:none;background:#f9fafb;border:1px solid #e5e7eb;border-radius:10px;padding:15px;margin-top:20px}
-.result{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:14px}
-footer{text-align:center;padding:25px;color:#6b7280;font-size:13px;line-height:1.8}
-.status{font-size:13px;line-height:1.5;margin-top:12px}
-@media(max-width:420px){
-.card{padding:17px}
-header h1{font-size:23px}
-.nav button{font-size:12px;padding:12px 4px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1120;
+ color:#f8fafc;
 }
+header{
+ padding:28px 16px;
+ text-align:center;
+ background:#111827;
+ border-bottom:1px solid #263449;
+}
+header h1{margin:0 0 9px;font-size:27px}
+header p{margin:0;color:#aab7ca;font-size:14px}
+.container{max-width:850px;margin:25px auto;padding:0 14px}
+.card{
+ background:#151f30;
+ border:1px solid #2a394f;
+ border-radius:14px;
+ padding:19px;
+ margin-bottom:18px;
+}
+h2{font-size:19px;margin:0 0 14px}
+h3{font-size:16px;margin:18px 0 8px;color:#cbd5e1}
+label{display:block;font-size:14px;margin:13px 0 7px;color:#dbe5f2}
+input,textarea,select{
+ width:100%;
+ padding:12px;
+ border:1px solid #394b63;
+ border-radius:8px;
+ background:#0d1727;
+ color:white;
+ font-size:15px;
+ outline:none;
+}
+textarea{min-height:95px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:#60a5fa}
+button{
+ border:0;
+ border-radius:8px;
+ padding:12px 17px;
+ background:#2563eb;
+ color:white;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:13px;
+}
+button:disabled{opacity:.55;cursor:not-allowed}
+.secondary{background:#475569}
+.danger{background:#b91c1c}
+.result{
+ display:none;
+ margin-top:16px;
+ padding:14px;
+ border-radius:9px;
+ background:#0b1728;
+ border:1px solid #34445b;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ line-height:1.6;
+ font-size:14px;
+}
+.status{font-size:13px;color:#aab7ca;margin-top:10px}
+.good{color:#4ade80}
+.bad{color:#f87171}
+.note{font-size:12px;color:#9caec4;line-height:1.5}
+.tool{margin-top:18px}
+footer{text-align:center;color:#8291a8;padding:20px;font-size:12px}
 </style>
 </head>
 
 <body>
-
 <header>
-<h1>🎬 YouTube Creator AI Toolkit</h1>
-<p>Free tools for smarter content creation</p>
+ <h1>🎬 YouTube Creator AI Toolkit</h1>
+ <p>Free creator tools powered by Google Gemini AI</p>
 </header>
 
-<div class="container">
+<main class="container">
 
-<div class="nav">
-<button class="active" onclick="showTool('titles',this)">🏷️ Titles & SEO</button>
-<button onclick="showTool('scripts',this)">📝 Scripts</button>
-<button onclick="showTool('shorts',this)">📱 Shorts Ideas</button>
-<button onclick="showTool('flow',this)">🎥 Flow Prompts</button>
-<button onclick="showTool('keywords',this)">🔎 SEO Assistant</button>
-</div>
+ <section class="card">
+  <h2>🤖 Gemini AI Settings</h2>
+  <p class="note">Add your Google AI Studio API key to enable AI generation. Your key is kept in this page's memory and is not saved by this website.</p>
 
-<!-- GEMINI SETTINGS -->
-<div class="card">
-<h2>🤖 Gemini AI Settings</h2>
-<p class="small">Connect your own Google Gemini API key to unlock AI-powered content generation.</p>
+  <label for="apiKey">Gemini API Key</label>
+  <input id="apiKey" type="password" placeholder="Paste your Gemini API key here">
 
-<label>Your Gemini API Key</label>
-<input type="password" id="geminiKey" placeholder="Paste your API key here" autocomplete="off">
+  <button id="connectBtn" onclick="connectGemini()">Connect Gemini</button>
+  <button class="secondary" onclick="disconnectGemini()">Disconnect</button>
 
-<button class="generate" onclick="saveGeminiKey()">Connect Gemini AI</button>
-<button class="copy" onclick="disconnectGemini()">Disconnect AI</button>
+  <div id="connectionStatus" class="status">Gemini is not connected. Template mode is available.</div>
+  <p class="note">Security note: Because this is a public website, a key entered here can be exposed to the browser while it is being used. For a public production app, use a secure backend instead of entering a private key.</p>
+ </section>
 
-<p class="status" id="geminiStatus">AI is not connected. Template tools are available.</p>
-<p class="small">Your key is kept in page memory only and is not saved in browser storage. Do not enter a key on a website you do not trust. Browser-based API keys can still be exposed while in use.</p>
-</div>
+ <section class="card tool">
+  <h2>1. YouTube Titles & Description</h2>
 
-<!-- TITLE GENERATOR -->
-<section class="tool active" id="titles">
-<div class="card">
-<h2>🏷️ Title & Description Generator</h2>
-<p class="small">Generate engaging YouTube titles and descriptions.</p>
+  <label for="titleTopic">Video topic</label>
+  <input id="titleTopic" placeholder="Example: Why Hanging Out With Friends Got So Expensive">
 
-<label>Video Topic</label>
-<input id="titleTopic" placeholder="Example: Crazy car crash simulator">
+  <label for="titleStyle">Style</label>
+  <select id="titleStyle">
+   <option>Curiosity and click-worthy</option>
+   <option>Funny and entertaining</option>
+   <option>Emotional and storytelling</option>
+   <option>Professional and informative</option>
+   <option>Gen Z style</option>
+  </select>
 
-<label>Video Category</label>
-<select id="titleType">
-<option>Entertainment</option>
-<option>Gaming</option>
-<option>Education</option>
-<option>Motivation</option>
-<option>Technology</option>
-<option>Comedy</option>
-</select>
+  <button id="titleGenerate" onclick="runGeneration('title')">Generate Titles & Description</button>
+  <div id="titleResult" class="result"></div>
+ </section>
 
-<label>Target Audience</label>
-<select id="titleAudience">
-<option>Worldwide English Audience</option>
-<option>United States</option>
-<option>United Kingdom</option>
-<option>Pakistan</option>
-</select>
+ <section class="card tool">
+  <h2>2. YouTube Video Script</h2>
 
-<button class="generate" onclick="makeTitles()">Generate Titles & Description</button>
+  <label for="scriptTopic">Video topic</label>
+  <input id="scriptTopic" placeholder="Enter your video topic">
 
-<div class="output" id="titleOutput">
-<h3>Suggested Titles</h3>
-<div class="result" id="titleResult"></div>
-<button class="copy" onclick="copyText('titleResult')">Copy Titles</button>
-<h3>Description</h3>
-<div class="result" id="descriptionResult"></div>
-<button class="copy" onclick="copyText('descriptionResult')">Copy Description</button>
-</div>
-</div>
-</section>
+  <label for="scriptDuration">Video duration</label>
+  <select id="scriptDuration">
+   <option>30 seconds</option>
+   <option>60 seconds</option>
+   <option>3 minutes</option>
+   <option>5 minutes</option>
+   <option>8 minutes</option>
+   <option>10 minutes</option>
+  </select>
 
-<!-- SCRIPT GENERATOR -->
-<section class="tool" id="scripts">
-<div class="card">
-<h2>📝 Video Script Generator</h2>
-<p class="small">Create a structured script for your next video.</p>
+  <label for="scriptStyle">Script style</label>
+  <select id="scriptStyle">
+   <option>Engaging storytelling</option>
+   <option>Funny and entertaining</option>
+   <option>Educational</option>
+   <option>Documentary</option>
+   <option>Emotional</option>
+  </select>
 
-<label>Video Topic</label>
-<input id="scriptTopic" placeholder="Enter your video topic">
+  <button id="scriptGenerate" onclick="runGeneration('script')">Generate Script</button>
+  <div id="scriptResult" class="result"></div>
+ </section>
 
-<label>Video Format</label>
-<select id="scriptFormat">
-<option>Long-form YouTube Video</option>
-<option>YouTube Shorts</option>
-<option>Educational Video</option>
-<option>Storytelling Video</option>
-<option>Product Review</option>
-</select>
+ <section class="card tool">
+  <h2>3. YouTube Shorts Ideas</h2>
 
-<label>Video Duration</label>
-<select id="scriptDuration">
-<option>30–60 Seconds</option>
-<option>3–5 Minutes</option>
-<option>5–8 Minutes</option>
-<option>8–10 Minutes</option>
-<option>10–15 Minutes</option>
-</select>
+  <label for="shortNiche">Channel niche</label>
+  <input id="shortNiche" placeholder="Example: Comedy, gaming, facts, motivation">
 
-<label>Content Style</label>
-<select id="scriptStyle">
-<option>Engaging and conversational</option>
-<option>Funny and entertaining</option>
-<option>Professional and informative</option>
-<option>Dramatic storytelling</option>
-<option>Motivational</option>
-</select>
+  <label for="shortAudience">Target audience</label>
+  <input id="shortAudience" placeholder="Example: Worldwide English audience">
 
-<button class="generate" onclick="makeScript()">Generate Script</button>
+  <button id="shortGenerate" onclick="runGeneration('short')">Generate Shorts Ideas</button>
+  <div id="shortResult" class="result"></div>
+ </section>
 
-<div class="output" id="scriptOutput">
-<h3>Your Video Script</h3>
-<div class="result" id="scriptResult"></div>
-<button class="copy" onclick="copyText('scriptResult')">Copy Script</button>
-</div>
-</div>
-</section>
+ <section class="card tool">
+  <h2>4. Google Flow Video Prompt</h2>
 
-<!-- SHORTS IDEAS -->
-<section class="tool" id="shorts">
-<div class="card">
-<h2>📱 Shorts Idea Generator</h2>
-<p class="small">Discover ideas for your next YouTube Shorts.</p>
+  <label for="flowIdea">Describe your video idea</label>
+  <textarea id="flowIdea" placeholder="Describe the scene, characters, action and visual style..."></textarea>
 
-<label>Select Your Niche</label>
-<select id="shortNiche">
-<option>Comedy and Memes</option>
-<option>Gaming</option>
-<option>Motivation</option>
-<option>Technology</option>
-<option>Facts and Knowledge</option>
-<option>Entertainment</option>
-<option>Kids Learning</option>
-</select>
+  <label for="flowFormat">Video format</label>
+  <select id="flowFormat">
+   <option>Vertical 9:16</option>
+   <option>Landscape 16:9</option>
+   <option>Square 1:1</option>
+  </select>
 
-<label>Number of Ideas</label>
-<select id="shortCount">
-<option value="5">5 Ideas</option>
-<option value="10">10 Ideas</option>
-<option value="15">15 Ideas</option>
-</select>
+  <button id="flowGenerate" onclick="runGeneration('flow')">Generate Flow Prompt</button>
+  <div id="flowResult" class="result"></div>
+ </section>
 
-<button class="generate" onclick="makeShorts()">Generate Shorts Ideas</button>
+ <section class="card tool">
+  <h2>5. YouTube SEO Assistant</h2>
 
-<div class="output" id="shortOutput">
-<h3>Your Shorts Ideas</h3>
-<div class="result" id="shortResult"></div>
-<button class="copy" onclick="copyText('shortResult')">Copy Ideas</button>
-</div>
-</div>
-</section>
+  <label for="seoTopic">Video topic or title</label>
+  <input id="seoTopic" placeholder="Enter your video title or topic">
 
-<!-- FLOW PROMPTS -->
-<section class="tool" id="flow">
-<div class="card">
-<h2>🎥 Google Flow Prompt Generator</h2>
-<p class="small">Create detailed prompts for AI video generation.</p>
+  <label for="seoNiche">Channel niche</label>
+  <input id="seoNiche" placeholder="Example: Gaming, comedy, education">
 
-<label>Video Subject</label>
-<input id="flowSubject" placeholder="Example: A sports car">
+  <button id="seoGenerate" onclick="runGeneration('seo')">Generate SEO Package</button>
+  <div id="seoResult" class="result"></div>
+ </section>
 
-<label>Action</label>
-<input id="flowAction" placeholder="Example: Drifting around a corner">
-
-<label>Environment</label>
-<input id="flowEnvironment" placeholder="Example: Mountain road">
-
-<label>Camera Style</label>
-<select id="flowCamera">
-<option>Cinematic tracking shot</option>
-<option>Extreme close-up</option>
-<option>Wide establishing shot</option>
-<option>First-person POV</option>
-<option>Drone aerial shot</option>
-<option>Static tripod shot</option>
-</select>
-
-<label>Visual Style</label>
-<select id="flowStyle">
-<option>Photorealistic cinematic</option>
-<option>Soft pastel 3D animation</option>
-<option>Realistic documentary</option>
-<option>Stylized 3D animation</option>
-<option>Macro photography</option>
-</select>
-
-<label>Lighting</label>
-<select id="flowLight">
-<option>Natural daylight</option>
-<option>Golden hour</option>
-<option>Dramatic cinematic lighting</option>
-<option>Soft studio lighting</option>
-<option>Nighttime neon lighting</option>
-</select>
-
-<button class="generate" onclick="makeFlow()">Generate Flow Prompt</button>
-
-<div class="output" id="flowOutput">
-<h3>Your Video Prompt</h3>
-<div class="result" id="flowResult"></div>
-<button class="copy" onclick="copyText('flowResult')">Copy Prompt</button>
-</div>
-</div>
-</section>
-
-<!-- SEO ASSISTANT -->
-<section class="tool" id="keywords">
-<div class="card">
-<h2>🔎 YouTube SEO Assistant</h2>
-<p class="small">Generate keyword ideas, hashtags and descriptions.</p>
-
-<label>Video Topic</label>
-<input id="seoTopic" placeholder="Enter your video topic">
-
-<label>Content Category</label>
-<select id="seoCategory">
-<option>Gaming</option>
-<option>Entertainment</option>
-<option>Education</option>
-<option>Technology</option>
-<option>Motivation</option>
-<option>Comedy</option>
-</select>
-
-<button class="generate" onclick="makeSEO()">Generate SEO Suggestions</button>
-
-<div class="output" id="seoOutput">
-<h3>Suggested Keywords</h3>
-<div class="result" id="seoKeywords"></div>
-<button class="copy" onclick="copyText('seoKeywords')">Copy Keywords</button>
-
-<h3>Suggested Hashtags</h3>
-<div class="result" id="seoHashtags"></div>
-<button class="copy" onclick="copyText('seoHashtags')">Copy Hashtags</button>
-
-<h3>SEO Description</h3>
-<div class="result" id="seoDescription"></div>
-<button class="copy" onclick="copyText('seoDescription')">Copy Description</button>
-</div>
-</div>
-</section>
-
-</div>
+</main>
 
 <footer>
-YouTube Creator AI Toolkit<br>
-Free and open-source project | MIT License<br>
-Created by Shakeel Anjum
+ YouTube Creator AI Toolkit · Free creator resources
 </footer>
 
 <script>
+const GEMINI_MODEL = "gemini-3.8-flash";
+const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL + ":generateContent";
 
-let geminiApiKey = '';
-const GEMINI_MODEL = 'gemini-3.8-flash';
+let geminiApiKey = "";
 
-function showTool(id,button){
- document.querySelectorAll('.tool').forEach(function(section){
-  section.classList.remove('active');
- });
- document.querySelectorAll('.nav button').forEach(function(btn){
-  btn.classList.remove('active');
- });
- document.getElementById(id).classList.add('active');
- button.classList.add('active');
-}
-
-function getValue(id){
- return document.getElementById(id).value.trim();
-}
-
-function displayOutput(id){
- document.getElementById(id).style.display='block';
-}
-
-function setStatus(message){
- document.getElementById('geminiStatus').textContent=message;
-}
-
-function disconnectGemini(){
- geminiApiKey='';
- document.getElementById('geminiKey').value='';
- setStatus('AI disconnected. Template tools are still available.');
+function showStatus(message, type=""){
+ const el = document.getElementById("connectionStatus");
+ el.textContent = message;
+ el.className = "status " + type;
 }
 
 async function askGemini(prompt){
- if(!geminiApiKey){
-  throw new Error('Please connect your Gemini API key first.');
- }
+ if(!geminiApiKey) throw new Error("Gemini is not connected.");
 
- const response=await fetch(
-  'https://generativelanguage.googleapis.com/v1beta/models/'+GEMINI_MODEL+':generateContent',
-  {
-   method:'POST',
-   headers:{
-    'Content-Type':'application/json',
-    'x-goog-api-key':geminiApiKey
-   },
-   body:JSON.stringify({
-    contents:[{
-     parts:[{text:prompt}]
-    }],
-    generationConfig:{
-     temperature:0.8,
-     maxOutputTokens:5000
-    }
-   })
-  }
- );
+ const response = await fetch(API_URL + "?key=" + encodeURIComponent(geminiApiKey),{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({
+   contents:[{
+    parts:[{text:prompt}]
+   }],
+   generationConfig:{
+    temperature:0.8,
+    maxOutputTokens:4096
+   }
+  })
+ });
 
- const data=await response.json();
+ const data = await response.json();
 
  if(!response.ok){
-  throw new Error(data.error?.message || 'Gemini request failed.');
+  throw new Error(data.error?.message || "Gemini API request failed.");
  }
 
- const result=data.candidates?.[0]?.content?.parts
-  ?.map(part=>part.text || '')
-  .join('\n')
-  .trim();
+ const text = data.candidates?.[0]?.content?.parts
+  ?.map(part => part.text || "")
+  .join("\n");
 
- if(!result){
-  throw new Error('Gemini returned an empty response. Please try again.');
- }
+ if(!text) throw new Error("Gemini returned an empty response.");
 
- return result;
+ return text;
 }
 
-async function saveGeminiKey(){
- const key=getValue('geminiKey');
+async function connectGemini(){
+ const key = document.getElementById("apiKey").value.trim();
 
  if(!key){
-  setStatus('Please enter your Gemini API key.');
+  showStatus("Please enter your Gemini API key.","bad");
   return;
  }
 
- geminiApiKey=key;
- setStatus('Testing Gemini connection...');
+ const button = document.getElementById("connectBtn");
+ button.disabled = true;
+ button.textContent = "Connecting...";
 
  try{
-  const result=await askGemini('Reply with exactly: Gemini connection successful!');
-  setStatus('✅ Gemini AI connected successfully!');
- }catch(error){
-  geminiApiKey='';
-  setStatus('❌ '+error.message);
- }
-}
+  const response = await fetch(API_URL + "?key=" + encodeURIComponent(key),{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    contents:[{parts:[{text:"Reply with exactly: Gemini connection successful."}]}],
+    generationConfig:{maxOutputTokens:30}
+   })
+  });
 
-function copyText(id){
- const value=document.getElementById(id).textContent;
+  const data = await response.json();
 
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(value)
-   .then(()=>alert('Copied successfully!'))
-   .catch(()=>fallbackCopy(value));
- }else{
-  fallbackCopy(value);
- }
-}
-
-function fallbackCopy(value){
- const area=document.createElement('textarea');
- area.value=value;
- document.body.appendChild(area);
- area.select();
- try{
-  document.execCommand('copy');
-  alert('Copied successfully!');
- }catch(error){
-  alert('Please select and copy the text manually.');
- }
- area.remove();
-}
-
-async function runGeneration(buttonId,outputId,resultId,prompt,fallback){
- const button=document.getElementById(buttonId);
- const originalText=button.textContent;
-
- button.disabled=true;
- button.textContent='Generating...';
-
- try{
-  let result;
-
-  if(geminiApiKey){
-   result=await askGemini(prompt);
-  }else{
-   result=fallback();
+  if(!response.ok){
+   throw new Error(data.error?.message || "Could not connect.");
   }
 
-  document.getElementById(resultId).textContent=result;
-  displayOutput(outputId);
-
+  geminiApiKey = key;
+  showStatus("✓ Gemini connected successfully. AI generation is ready.","good");
  }catch(error){
-  alert(error.message);
+  geminiApiKey = "";
+  showStatus("Connection failed: " + error.message,"bad");
  }finally{
-  button.disabled=false;
-  button.textContent=originalText;
+  button.disabled = false;
+  button.textContent = "Connect Gemini";
  }
 }
 
-// TITLE GENERATOR
-async function makeTitles(){
- const topic=getValue('titleTopic');
- if(!topic){alert('Please enter a video topic.');return;}
-
- const category=getValue('titleType');
- const audience=getValue('titleAudience');
-
- const prompt=`Act as an expert YouTube title and description strategist.
-Create 10 compelling, clickable but honest YouTube titles for:
-Topic: ${topic}
-Category: ${category}
-Target audience: ${audience}
-
-Then write an engaging, SEO-friendly video description.
-Use natural English. Avoid misleading clickbait.
-Clearly separate TITLES and DESCRIPTION.`;
-
- await runGeneration('titleGenerate','titleOutput','titleResult',prompt,()=>{
-  const titles=[
-   'The Ultimate '+topic+' Experience',
-   topic+' - What Happens Next?',
-   'You Won’t Believe This '+topic+'!',
-   'Everything You Need to Know About '+topic,
-   'This '+topic+' Changed Everything!',
-   'The Truth About '+topic,
-   topic+' | A Must-Watch '+category+' Video'
-  ];
-  document.getElementById('descriptionResult').textContent=
-   `Welcome back!\n\nIn this ${category.toLowerCase()} video, we're exploring ${topic}.\n\nWatch until the end and let us know your thoughts!\n\nSubscribe for more exciting content.\n\nTarget audience: ${audience}.`;
-  return titles.map((t,i)=>(i+1)+'. '+t).join('\n\n');
- });
+function disconnectGemini(){
+ geminiApiKey = "";
+ document.getElementById("apiKey").value = "";
+ showStatus("Gemini disconnected. Template mode is available.");
 }
 
-// SCRIPT GENERATOR
-async function makeScript(){
- const topic=getValue('scriptTopic');
- if(!topic){alert('Please enter a video topic.');return;}
+function getPrompt(tool){
+ if(tool === "title"){
+  const topic = document.getElementById("titleTopic").value.trim();
+  const style = document.getElementById("titleStyle").value;
 
- const format=getValue('scriptFormat');
- const duration=getValue('scriptDuration');
- const style=getValue('scriptStyle');
+  if(!topic) throw new Error("Please enter a video topic.");
 
- const prompt=`Act as a professional YouTube scriptwriter.
-Write a complete, original and engaging script.
+  return `Act as an expert YouTube strategist.
+Video topic: ${topic}
+Style: ${style}
+
+Create:
+1. Ten clickable YouTube title ideas.
+2. Three alternative titles for A/B testing.
+3. An engaging YouTube description.
+4. Relevant hashtags.
+5. A short pinned comment.
+
+Make the content natural, compelling and suitable for the target topic. Clearly label every section.`;
+ }
+
+ if(tool === "script"){
+  const topic = document.getElementById("scriptTopic").value.trim();
+  const duration = document.getElementById("scriptDuration").value;
+  const style = document.getElementById("scriptStyle").value;
+
+  if(!topic) throw new Error("Please enter a video topic.");
+
+  return `Act as a professional YouTube scriptwriter.
 Topic: ${topic}
-Format: ${format}
 Duration: ${duration}
 Style: ${style}
 
-Include a strong opening hook, introduction, detailed main content,
-transitions, conclusion and natural call to action.
-Make the script suitable for the requested duration.
-Do not use generic filler.`;
+Write a complete, engaging script with:
+- A powerful opening hook.
+- Clear sections and natural transitions.
+- Interesting storytelling.
+- A strong ending and call to action.
 
- await runGeneration('scriptGenerate','scriptOutput','scriptResult',prompt,()=>{
-  return `VIDEO SCRIPT\n\nTopic: ${topic}\nFormat: ${format}\nDuration: ${duration}\nStyle: ${style}\n\n1. HOOK\nStart with an interesting question or surprising statement.\n\n2. INTRODUCTION\nWelcome viewers and introduce ${topic}.\n\n3. MAIN CONTENT\nExplain the topic, give examples and include interesting details.\n\n4. CONCLUSION\nSummarize the main points.\n\n5. CALL TO ACTION\nAsk viewers to like, subscribe and comment.\n\nThis is a starter framework. Add original details before publishing.`;
- });
-}
-
-// SHORTS IDEAS
-async function makeShorts(){
- const niche=getValue('shortNiche');
- const count=getValue('shortCount');
-
- const prompt=`Act as a creative YouTube Shorts strategist.
-Generate ${count} original YouTube Shorts ideas for this niche: ${niche}.
-For every idea include:
-1. A catchy title
-2. A powerful first-second hook
-3. A short description of the video
-4. An unexpected ending or payoff
-5. A suggested call to action
-
-Make the ideas varied, practical and engaging.`;
-
- await runGeneration('shortGenerate','shortOutput','shortResult',prompt,()=>{
-  const ideas={
-   'Comedy and Memes':['POV: Your friend says he is five minutes away.','When your salary arrives and bills are waiting.','The friend who always cancels plans.','Expectation vs reality: Weekend plans.','When you send a message to the wrong person.'],
-   'Gaming':['The most unexpected gaming fail.','Can I complete this challenge without crashing?','The funniest physics moment.','A perfect run ruined at the last second.','Beginner vs expert gameplay.'],
-   'Motivation':['One small habit that can change your day.','Stop waiting for the perfect moment.','Consistency beats motivation.','The power of starting small.','Progress is not always visible.'],
-   'Technology':['A useful phone feature you may have missed.','Three smartphone tricks worth knowing.','A hidden Android setting.','How AI is changing everyday life.','A useful free AI tool.'],
-   'Facts and Knowledge':['A surprising fact about everyday life.','Three facts that sound impossible.','Why does this happen?','One thing school never taught you.','A question with a surprising answer.'],
-   'Entertainment':['A moment nobody expected.','A surprising transformation.','Can you guess what happens next?','An unexpected ending.','A story with an unusual ending.'],
-   'Kids Learning':['Learn five animals and their sounds.','ABC learning with colourful characters.','Count from 1 to 10 with friends.','Learn colours through a fun adventure.','Discover farm animals.']
-  };
-  return ideas[niche].slice(0,Number(count)).map((idea,i)=>
-   `${i+1}. ${idea}\nHook: Start with an interesting question or visual.\nEnding: Finish with a reveal or punchline.\nCTA: Invite viewers to comment or subscribe.`
-  ).join('\n\n');
- });
-}
-
-// GOOGLE FLOW PROMPTS
-async function makeFlow(){
- const subject=getValue('flowSubject');
- const action=getValue('flowAction');
- const environment=getValue('flowEnvironment');
-
- if(!subject || !action || !environment){
-  alert('Please fill in the subject, action and environment.');
-  return;
+Make it suitable for the requested duration. Do not add unnecessary explanations.`;
  }
 
- const camera=getValue('flowCamera');
- const style=getValue('flowStyle');
- const lighting=getValue('flowLight');
+ if(tool === "short"){
+  const niche = document.getElementById("shortNiche").value.trim();
+  const audience = document.getElementById("shortAudience").value.trim();
 
- const prompt=`Act as an expert AI video prompt engineer.
-Create a highly detailed Google Flow video generation prompt.
+  if(!niche) throw new Error("Please enter your channel niche.");
 
-SUBJECT: ${subject}
-ACTION: ${action}
-ENVIRONMENT: ${environment}
-CAMERA: ${camera}
-VISUAL STYLE: ${style}
-LIGHTING: ${lighting}
+  return `Act as a YouTube Shorts content strategist.
+Channel niche: ${niche}
+Target audience: ${audience || "Worldwide audience"}
 
-Include precise visual details, motion, camera behaviour, composition,
-lighting, subject consistency, environment details and negative instructions.
-Make the prompt ready to copy into Google Flow.`;
+Generate 15 original Shorts ideas.
+For each idea include:
+- A catchy title.
+- A strong first-second hook.
+- A short concept description.
+- Suggested ending or twist.
+- Estimated video duration.
 
- await runGeneration('flowGenerate','flowOutput','flowResult',prompt,()=>{
-  return `Create a high-quality video featuring ${subject}.\n\nACTION:\n${action}.\n\nENVIRONMENT:\n${environment}.\n\nCAMERA:\n${camera}.\n\nVISUAL STYLE:\n${style}.\n\nLIGHTING:\n${lighting}.\n\nQUALITY:\nDetailed textures, consistent subject appearance, realistic proportions, coherent motion and professional visual quality.\n\nAVOID:\nUnwanted text, watermarks, distorted objects, flickering and unnatural motion.`;
- });
-}
+Prioritize ideas that are easy to understand and encourage viewers to watch until the end.`;
+ }
 
-// SEO ASSISTANT
-async function makeSEO(){
- const topic=getValue('seoTopic');
- if(!topic){alert('Please enter a video topic.');return;}
+ if(tool === "flow"){
+  const idea = document.getElementById("flowIdea").value.trim();
+  const format = document.getElementById("flowFormat").value;
 
- const category=getValue('seoCategory');
+  if(!idea) throw new Error("Please describe your video idea.");
 
- const prompt=`Act as a YouTube SEO specialist.
-Create an SEO package for this video.
-Topic: ${topic}
-Category: ${category}
+  return `Act as an expert Google Flow AI video prompt engineer.
+Video idea: ${idea}
+Aspect ratio: ${format}
 
+Create a detailed, production-ready video prompt.
 Include:
-1. 20 relevant search keywords
-2. 10 relevant hashtags
-3. A natural, compelling YouTube description
-4. Three alternative search-friendly title ideas
+- Subject and environment.
+- Camera angle and movement.
+- Lighting and visual style.
+- Character movement and actions.
+- Background details.
+- Realistic motion and continuity.
+- Important negative instructions to avoid visual errors.
 
-Use relevant search phrases without keyword stuffing.
-Do not claim that any keyword has verified search volume.
-Use clear headings.`;
+Make the prompt clear and ready to paste into Google Flow.`;
+ }
 
- await runGeneration('seoGenerate','seoOutput','seoKeywords',prompt,()=>{
-  const clean=topic.toLowerCase().replace(/[^a-z0-9 ]/g,' ').trim();
-  const words=clean.split(/\s+/).filter(Boolean);
-  const keywords=[
-   topic,topic+' video',topic+' shorts','best '+topic,
-   topic+' tutorial',category.toLowerCase()+' videos',
-   'how to '+topic,topic+' explained','latest '+topic
-  ];
-  document.getElementById('seoHashtags').textContent=
-   ['#YouTube','#YouTubeShorts','#'+category.replace(/\s/g,''),...words.slice(0,3).map(w=>'#'+w)].join(' ');
-  document.getElementById('seoDescription').textContent=
-   `Discover ${topic} in this ${category.toLowerCase()} video!\n\nWatch, enjoy, and share your thoughts in the comments.\n\nSubscribe for more videos about ${topic}.\n\n#${category.replace(/\s/g,'')} #YouTube #YouTubeShorts`;
-  return 'Suggested Keywords:\n'+keywords.join(', ');
- });
+ if(tool === "seo"){
+  const topic = document.getElementById("seoTopic").value.trim();
+  const niche = document.getElementById("seoNiche").value.trim();
+
+  if(!topic) throw new Error("Please enter a video topic or title.");
+
+  return `Act as a YouTube SEO specialist.
+Video topic/title: ${topic}
+Channel niche: ${niche || "General"}
+
+Create a complete YouTube SEO package:
+1. Primary keyword.
+2. Secondary keywords.
+3. Search-friendly video description.
+4. Relevant YouTube tags, comma-separated.
+5. Relevant hashtags.
+6. Three alternative SEO-friendly titles.
+
+Keep everything relevant. Do not use misleading or unrelated keywords. Clearly label each section.`;
+ }
+
+ throw new Error("Unknown tool.");
 }
 
+function makeFallback(tool){
+ if(tool === "title"){
+  const topic = document.getElementById("titleTopic").value.trim();
+  return `TITLE IDEAS
+
+1. The Truth About ${topic}
+2. Nobody Talks About This...
+3. What Happens When You Discover ${topic}?
+4. The Real Reason Behind ${topic}
+5. You Won't Believe This!
+
+DESCRIPTION
+
+In this video, we explore ${topic}. Watch until the end and share your thoughts in the comments.
+
+HASHTAGS
+
+#YouTube #Trending #${topic.replace(/[^a-zA-Z0-9]/g,"")}`;
+ }
+
+ if(tool === "script"){
+  const topic = document.getElementById("scriptTopic").value.trim();
+  return `HOOK
+
+Have you ever wondered about ${topic}? Today, we're exploring something you won't want to miss.
+
+MAIN CONTENT
+
+Let's break it down step by step. First, understand the basics. Then explore the most interesting details and examples.
+
+ENDING
+
+What do you think about ${topic}? Share your thoughts in the comments. Don't forget to like and subscribe!`;
+ }
+
+ if(tool === "short"){
+  const niche = document.getElementById("shortNiche").value.trim();
+  return `15 SHORTS IDEAS FOR ${niche.toUpperCase()}
+
+1. Something Nobody Expects
+2. The Biggest Mistake Beginners Make
+3. Did You Know This?
+4. Before and After
+5. One Thing You Should Never Do
+6. The Ultimate Challenge
+7. A Surprising Fact
+8. Expectation vs Reality
+9. Three Things You Didn't Know
+10. The Funniest Moment
+11. Can You Guess What Happens?
+12. A Hidden Secret
+13. The Most Satisfying Moment
+14. One-Minute Tutorial
+15. The Unexpected Ending
+
+Add a strong opening hook and a satisfying ending to each video.`;
+ }
+
+ if(tool === "flow"){
+  const idea = document.getElementById("flowIdea").value.trim();
+  const format = document.getElementById("flowFormat").value;
+  return `GOOGLE FLOW PROMPT
+
+${idea}
+
+Visual style: cinematic, detailed, realistic lighting, smooth natural motion, high-quality rendering.
+
+Camera: stable cinematic framing with smooth movement.
+
+Aspect ratio: ${format}
+
+Maintain consistent subjects, realistic physics and visual continuity. Avoid distorted objects, extra limbs, flickering and sudden scene changes.`;
+ }
+
+ if(tool === "seo"){
+  const topic = document.getElementById("seoTopic").value.trim();
+  return `SEO PACKAGE
+
+PRIMARY KEYWORD
+${topic}
+
+DESCRIPTION
+Discover everything you need to know about ${topic}. Watch the full video and share your thoughts in the comments.
+
+TAGS
+${topic}, YouTube, video, trending, tutorial, entertainment
+
+HASHTAGS
+#YouTube #Trending #${topic.replace(/[^a-zA-Z0-9]/g,"")}
+
+ALTERNATIVE TITLES
+1. Everything You Need to Know About ${topic}
+2. The Truth About ${topic}
+3. This Changes Everything`;
+ }
+
+ return "No result available.";
+}
+
+async function runGeneration(tool){
+ const config = {
+  title:{button:"titleGenerate",result:"titleResult"},
+  script:{button:"scriptGenerate",result:"scriptResult"},
+  short:{button:"shortGenerate",result:"shortResult"},
+  flow:{button:"flowGenerate",result:"flowResult"},
+  seo:{button:"seoGenerate",result:"seoResult"}
+ };
+
+ const settings = config[tool];
+ const button = document.getElementById(settings.button);
+ const result = document.getElementById(settings.result);
+
+ button.disabled = true;
+ button.textContent = "Generating...";
+ result.style.display = "block";
+ result.textContent = "Please wait...";
+
+ try{
+  const prompt = getPrompt(tool);
+  let output;
+
+  if(geminiApiKey){
+   try{
+    output = await askGemini(prompt);
+   }catch(error){
+    output = "AI generation failed: " + error.message +
+     "\n\nShowing template result instead:\n\n" + makeFallback(tool);
+   }
+  }else{
+   output = makeFallback(tool) +
+    "\n\nNOTE: This is a template result. Connect Gemini to generate original AI content.";
+  }
+
+  result.textContent = output;
+ }catch(error){
+  result.textContent = "Error: " + error.message;
+ }finally{
+  button.disabled = false;
+
+  const labels = {
+   title:"Generate Titles & Description",
+   script:"Generate Script",
+   short:"Generate Shorts Ideas",
+   flow:"Generate Flow Prompt",
+   seo:"Generate SEO Package"
+  };
+
+  button.textContent = labels[tool];
+ }
+}
 </script>
+
 </body>
 </html>
